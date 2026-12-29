@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "run": {
+    "sha256": "ba9219959e99ddccc73e7711a7adbffeb837b9f1dd228a03a36a48e0d685f885",
+    "duration_s": 4.0,
+    "revision": "f0de8e6273ab102b415348ef4f769ad586683484",
+    "scope": "whole",
+    "audio_stream": false,
+    "ocr": false,
+    "packaging": true,
+    "time_base": "1/12288",
+    "frames": 96
+  },
+  "evidence": [
+    {
+      "id": "shot-1-start",
+      "frame": 0,
+      "pts": 0,
+      "time_s": 0.0,
+      "source": "breakdown.json#/shots/0/start_frame",
+      "method": "REA boundary located by ffprobe PTS",
+      "status": "measured",
+      "value": 0,
+      "unit": "frame"
+    },
+    {
+      "id": "shot-2-start",
+      "frame": 48,
+      "pts": 24576,
+      "time_s": 2.0,
+      "source": "breakdown.json#/shots/1/start_frame",
+      "method": "REA boundary located by ffprobe PTS",
+      "status": "measured",
+      "value": 48,
+      "unit": "frame"
+    },
+    {
+      "id": "shot-2-transition",
+      "frame": 48,
+      "pts": 24576,
+      "time_s": 2.0,
+      "source": "breakdown.json#/shots/1/transition_in",
+      "method": "REA transition classifier",
+      "status": "inferred",
+      "value": "cut",
+      "unit": "label"
+    }
+  ],
+  "events": [
+    {
+      "id": "shot-1",
+      "track": "picture",
+      "kind": "shot",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "evidence_ids": [
+        "shot-1-start"
+      ]
+    },
+    {
+      "id": "shot-2",
+      "track": "picture",
+      "kind": "shot",
+      "start_s": 2.0,
+      "end_s": 4.0,
+      "evidence_ids": [
+        "shot-2-start",
+        "shot-2-transition"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "hard-cut",
+      "scope": "isolated",
+      "trigger": "A deliberate change of scene",
+      "action": "Switch directly to the next shot.",
+      "timing": "Switch on one frame with no overlap.",
+      "exceptions": [
+        "No matching change of scene"
+      ],
+      "verify": "Compare the last outgoing and first incoming frames.",
+      "event_ids": [
+        "shot-2"
+      ]
+    }
+  ],
+  "skill": {
+    "name": "example-cut",
+    "description": "Illustrative single cut reviewed against the silent fixture.",
+    "rule_ids": [
+      "hard-cut"
+    ],
+    "limitations": [
+      "One occurrence does not establish a recurring pattern."
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+[project]
+name = "rea-editing"
+version = "0.1.0rc1"
+readme = "README.md"
+license-files = ["LICENSE", "NOTICE"]
+description = "Evidence-backed editing style analysis for AI agents"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=1.24,<3",
+    "opencv-python-headless>=4.8,<5",
+    "PyYAML>=6,<7",
+    "jsonschema>=4.23,<5",
+    "videomd==1.2.0",
+    "rea-video @ git+https://github.com/JuneYaooo/rea-video.git@f0de8e6273ab102b415348ef4f769ad586683484",
+]
+
+[project.scripts]
+rea-editing = "rea_editing.__main__:main"
+
+[dependency-groups]
+dev = ["pillow>=10.1", "pytest>=8,<10", "ruff>=0.12"]
+
+[project.optional-dependencies]
+youtube = ["yt-dlp[default]>=2026.3.17"]
+ocr = ["rapidocr-onnxruntime==1.4.4"]
+
+[tool.uv]
+# REA includes headless OpenCV. Avoid two wheels writing the same cv2 module.
+exclude-dependencies = ["opencv-python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+source-include = [
+  "ARCHITECTURE.md", "BUILD_PLAN.md", "CONTRIBUTING.md", "SECURITY.md",
+  "CHANGELOG.md", "docs/*.md", "skills/rea-editing/SKILL.md",
+  "scripts/*.py", "tests/*.py", "examples/records-v1.json", "eval/*.json",
+  "uv.lock", ".gitignore", ".github/workflows/*.yml"
+]
+source-exclude = ["**/__pycache__/**", "**/*.pyc", "**/.DS_Store"]

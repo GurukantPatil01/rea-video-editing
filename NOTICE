@@ -1,0 +1,10 @@
+REA Editing
+Independent open-source project distributed under Apache License 2.0.
+
+REA Editing integrates REA Video (https://github.com/JuneYaooo/rea-video)
+through its CLI and public analysis format. REA Video remains an external
+dependency with its own license and notices. This project is not affiliated
+with or endorsed by REA Video or YouTube.
+
+No reference footage, downloaded models or third-party executables are
+included in the Python distributions. See docs/M0.md for dependency notes.

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "frames": 297,
+  "duration_s": 12.375,
+  "events": {
+    "cut_candidate": {"tolerance_s": 0.043, "starts_s": [2, 4, 5.25, 6.916667, 8.75, 10.75]},
+    "shot_interval": {"tolerance_s": 0.043, "starts_s": [0, 2, 4, 5.25, 6.916667, 8.75, 10.75]},
+    "global_motion": {"tolerance_s": 0.043, "starts_s": [8.75]},
+    "title_geometry": {"tolerance_s": 0.043, "starts_s": [0.208333, 10.958333]},
+    "title_animation": {"tolerance_s": 0.043, "starts_s": [0.208333, 10.958333]},
+    "fade_candidate": {"tolerance_s": 0.043, "starts_s": [10.208333]},
+    "wipe_candidate": {"tolerance_s": 0.043, "starts_s": []},
+    "cutaway_candidate": {"tolerance_s": 0.043, "starts_s": [4]},
+    "graphic_translation": {"tolerance_s": 0.043, "starts_s": [7.125]},
+    "rendered_look": {"tolerance_s": 0.043, "starts_s": [0, 2, 4, 5.25, 6.916667, 8.75, 10.75]},
+    "transient": {"tolerance_s": 0.021, "starts_s": [0.375, 2, 4, 5.25, 7.125, 8.75, 11.125]}
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REA Editing v1 analysis records",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "run", "evidence", "events", "rules"],
+  "properties": {
+    "version": {"const": 1},
+    "run": {"$ref": "#/$defs/run"},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+    "skill": {"$ref": "#/$defs/skill"}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "time": {"type": "number", "minimum": 0},
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sha256", "duration_s", "revision", "scope", "audio_stream", "ocr", "packaging", "time_base", "frames"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "revision": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
+        "scope": {"enum": ["whole", "effect"]},
+        "audio_stream": {"type": "boolean"},
+        "ocr": {"type": ["boolean", "null"]},
+        "packaging": {"type": "boolean"},
+        "time_base": {"type": "string", "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"},
+        "frames": {"type": "integer", "minimum": 1}
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "method", "source", "time_s", "frame", "pts", "status", "value", "unit"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "method": {"$ref": "#/$defs/text"},
+        "source": {"$ref": "#/$defs/text"},
+        "time_s": {"$ref": "#/$defs/time"},
+        "frame": {"type": "integer", "minimum": 0},
+        "pts": {"type": "integer"},
+        "unit": {"$ref": "#/$defs/text"},
+        "status": {"enum": ["measured", "inferred", "insufficient evidence"]},
+        "value": {"type": ["number", "string", "boolean", "null"]},
+        "reason": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"status": {"const": "insufficient evidence"}}},
+      "then": {"required": ["reason"], "properties": {"value": {"type": "null"}}},
+      "else": {"properties": {"value": {"not": {"type": "null"}}}}
+    },
+    "event": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "track", "kind", "start_s", "end_s", "evidence_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "track": {"enum": ["picture", "overlay", "audio"]},
+        "kind": {"$ref": "#/$defs/text"},
+        "start_s": {"$ref": "#/$defs/time"},
+        "end_s": {"$ref": "#/$defs/time"},
+        "evidence_ids": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "rule": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "scope", "trigger", "action", "timing", "exceptions", "verify", "event_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "scope": {"enum": ["isolated", "recurring"]},
+        "trigger": {"$ref": "#/$defs/text"},
+        "action": {"$ref": "#/$defs/text"},
+        "timing": {"$ref": "#/$defs/text"},
+        "exceptions": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "verify": {"$ref": "#/$defs/text"},
+        "event_ids": {"$ref": "#/$defs/ids"}
+      },
+      "if": {"properties": {"scope": {"const": "recurring"}}},
+      "then": {"properties": {"event_ids": {"minItems": 2}}}
+    },
+    "skill": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "description", "rule_ids", "limitations"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "rule_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "limitations": {"type": "array", "items": {"$ref": "#/$defs/text"}}
+      },
+      "if": {"properties": {"rule_ids": {"maxItems": 0}}},
+      "then": {"properties": {"limitations": {"minItems": 1}}}
+    }
+  }
+}
